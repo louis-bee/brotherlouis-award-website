@@ -1,0 +1,56 @@
+// 历届获奖长图
+// variant: 对应 PastGallery 的排版（first / second / third）
+// 图片内的 variant：first（首图，额外顶部留白）/ mtz（紧凑排布）/ last（末尾小图标，尺寸更小）
+
+export const PAST_PAGES = {
+  '1st': {
+    key: '1st',
+    title: '第一届路易斯兄弟音乐奖',
+    variant: 'first',
+    images: [
+      { src: 'first/年度专辑.webp', variant: 'first' },
+      { src: 'first/年度考古专辑.webp' },
+      { src: 'first/年度艺人.webp' },
+      { src: 'first/年度歌单1.webp', variant: 'mtz' },
+      { src: 'first/年度歌单2.webp', variant: 'mtz' },
+      { src: 'first/年度歌单3.webp', variant: 'mtz' },
+      { src: 'first/年度歌单4.webp', variant: 'mtz' },
+      { src: 'first/第一届图标.webp', variant: 'last' }
+    ]
+  },
+  '2nd': {
+    key: '2nd',
+    title: '第二届路易斯兄弟音乐奖',
+    variant: 'second',
+    images: [
+      { src: 'second/年度流行专辑.webp', variant: 'first' },
+      { src: 'second/年度电音专辑.webp' },
+      { src: 'second/年度摇滚专辑.webp' },
+      { src: 'second/年度考古专辑.webp' },
+      { src: 'second/年度艺人.webp' },
+      { src: 'second/年度歌单.webp' },
+      { src: 'second/第二届图标.jpg', variant: 'last' }
+    ]
+  },
+  '3rd': {
+    key: '3rd',
+    title: '第三届路易斯兄弟音乐奖',
+    variant: 'third',
+    images: [
+      { src: 'third/年度流行.webp', variant: 'first' },
+      { src: 'third/年度电音.webp' },
+      { src: 'third/年度考古.webp' },
+      { src: 'third/年度配乐.webp' },
+      { src: 'third/年度艺人.webp' },
+      { src: 'third/年度歌单.webp' },
+      { src: 'third/第三届logo.webp', variant: 'last' }
+    ]
+  }
+}
+
+// 首页/各页右上角「历届」入口
+export const PAST_YEARS = [
+  { key: '3rd', label: '2023年' },
+  { key: '2nd', label: '2022年' },
+  { key: '1st', label: '2021年' }
+]

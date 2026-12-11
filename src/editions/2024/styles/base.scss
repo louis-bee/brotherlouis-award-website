@@ -1,0 +1,54 @@
+@use '@/editions/2024/styles/core' as *;
+
+// 通用 reset 由 UnoCSS(presetWind4) 的 preflight 提供，这里只保留第四届项目特有的基础样式
+
+// 根字号：视口等于设计稿宽度（1519.2px）时 1rem = 100px
+// 该规则全局生效；第五届不使用 rem 布局，无副作用
+html {
+  font-size: clamp($root-font-min, $root-font-fluid, $root-font-max);
+}
+
+// 以下基础样式限定在第四届路由（App.vue 会在进入 /2024/* 时给 body 加 .edition-2024），
+// 避免污染第五届的全局 body / img / a 默认值
+body.edition-2024 {
+  font-family: 'Microsoft Yahei', 'Hiragino Sans GB', 'Heiti SC', 'WenQuanYi Micro Hei', sans-serif;
+  font-size: rem(16);
+  line-height: 1.5;
+  color: $c-text;
+  background-color: $c-bg;
+}
+
+// 图片默认撑满容器，去除下间隙
+.edition-2024 img {
+  width: 100%;
+  height: 100%;
+  vertical-align: middle;
+}
+
+.edition-2024 a {
+  text-decoration: none;
+  color: $c-text;
+}
+
+.edition-2024 em,
+.edition-2024 i {
+  font-style: normal;
+}
+
+.edition-2024 h1,
+.edition-2024 h2,
+.edition-2024 h3,
+.edition-2024 h4,
+.edition-2024 h5,
+.edition-2024 h6 {
+  font-weight: $fw-normal;
+}
+
+// 页面容器：纵向 flex + 撑满视口高度，配合 footer 的 margin-top:auto，
+// 保证内容不足一屏时 footer 仍落在页面底部（而非悬浮在内容下方、底部留白）
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}

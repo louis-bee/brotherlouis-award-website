@@ -1,0 +1,24 @@
+@use 'sass:math';
+@use 'variables' as *;
+
+/// 设计稿 px → rem（设计稿 100px = 1rem）
+/// 边框、细线等亚像素值不要使用，直接写 px
+@function rem($px) {
+  @return math.div($px, $rem-base) * 1rem;
+}
+
+/// 移动端断点（≤768px）
+/// 响应式差异统一写在 scss 的媒体查询里，不散落到模板的响应式变体中
+@mixin mobile {
+  @media (max-width: $bp-mobile) {
+    @content;
+  }
+}
+
+/// 多行文本省略（单行请直接使用工具类 truncate）
+@mixin line-clamp($lines: 2) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: $lines;
+  overflow: hidden;
+}
