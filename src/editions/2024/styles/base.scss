@@ -18,29 +18,31 @@ body.edition-2024 {
   background-color: $c-bg;
 }
 
-// 图片默认撑满容器，去除下间隙
-.edition-2024 img {
+// 图片默认撑满容器，去除下间隙。
+// 使用 :where() 保持与「元素选择器」相同的低优先级，使组件内的 UnoCSS 工具类
+// （如 header 的 w-200 / h-100、列表的 h-250 / w-250）仍能正常覆盖
+:where(.edition-2024) img {
   width: 100%;
   height: 100%;
   vertical-align: middle;
 }
 
-.edition-2024 a {
+:where(.edition-2024) a {
   text-decoration: none;
   color: $c-text;
 }
 
-.edition-2024 em,
-.edition-2024 i {
+:where(.edition-2024) em,
+:where(.edition-2024) i {
   font-style: normal;
 }
 
-.edition-2024 h1,
-.edition-2024 h2,
-.edition-2024 h3,
-.edition-2024 h4,
-.edition-2024 h5,
-.edition-2024 h6 {
+:where(.edition-2024) h1,
+:where(.edition-2024) h2,
+:where(.edition-2024) h3,
+:where(.edition-2024) h4,
+:where(.edition-2024) h5,
+:where(.edition-2024) h6 {
   font-weight: $fw-normal;
 }
 
