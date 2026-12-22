@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router'
 import AppHeader from '@/editions/2024/components/AppHeader.vue'
 import AppNav from '@/editions/2024/components/AppNav.vue'
 import AppFooter from '@/editions/2024/components/AppFooter.vue'
+import HistoryBar from '@/editions/2024/components/HistoryBar.vue'
 import { getAlbumById } from '@/editions/2024/data/albums'
 import { asset } from '@/editions/2024/utils/assets'
 
@@ -16,6 +17,7 @@ const album = computed(() => getAlbumById(route.query.id))
 <template>
   <div class="page">
     <AppHeader old />
+    <HistoryBar />
     <AppNav />
 
     <div v-if="album" class="detail wrapper flex mt-205 mb-50">

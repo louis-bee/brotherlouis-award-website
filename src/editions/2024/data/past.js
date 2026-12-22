@@ -48,9 +48,11 @@ export const PAST_PAGES = {
   }
 }
 
-// 首页/各页右上角「历届」入口
-export const PAST_YEARS = [
-  { key: '2023', label: '2023年' },
-  { key: '2022', label: '2022年' },
-  { key: '2021', label: '2021年' }
+// 各页右上角年份切换入口（2021-2025）
+export const HISTORY_YEARS = [
+  { key: '2025', label: '2025年', path: '/2025/album' },
+  { key: '2024', label: '2024年', path: '/2024' },
+  { key: '2023', label: '2023年', path: '/2023' },
+  { key: '2022', label: '2022年', path: '/2022' },
+  { key: '2021', label: '2021年', path: '/2021' }
 ]
