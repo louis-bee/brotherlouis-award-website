@@ -2,7 +2,7 @@
 import 'virtual:uno.css'
 // 第五届全局基础样式（body 字体/间距重置）
 import './styles/base.css'
-// 第四届全局基础样式（根字号、字体、图片/链接默认值，作用域限定在 .edition-2024 下）
+// 第四届全局基础样式（根字号、字体、图片/链接默认值，全部限定在 .edition-2024 作用域内）
 import '@/editions/2024/styles/index.scss'
 
 import { createApp } from 'vue'

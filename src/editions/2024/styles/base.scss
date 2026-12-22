@@ -1,16 +1,18 @@
 @use '@/editions/2024/styles/core' as *;
 
 // 通用 reset 由 UnoCSS(presetWind4) 的 preflight 提供，这里只保留第四届项目特有的基础样式
+//
+// 全部规则限定在 .edition-2024 作用域内（App.vue 会在进入第四届路由
+// 及 2021-2023 历届页面时给根元素 <html> 加该 class），
+// 不污染其他届的全局 html / body / img / a 默认值
 
 // 根字号：视口等于设计稿宽度（1519.2px）时 1rem = 100px
-// 该规则全局生效；第五届不使用 rem 布局，无副作用
-html {
+// rem 以根元素字号为基准，故该规则挂在 html.edition-2024 上，仅第四届路由生效
+html.edition-2024 {
   font-size: clamp($root-font-min, $root-font-fluid, $root-font-max);
 }
 
-// 以下基础样式限定在第四届路由及 2021-2023 历届页面（App.vue 会在进入对应路由时给 body 加 .edition-2024），
-// 避免污染第五届的全局 body / img / a 默认值
-body.edition-2024 {
+.edition-2024 body {
   font-family: 'Microsoft Yahei', 'Hiragino Sans GB', 'Heiti SC', 'WenQuanYi Micro Hei', sans-serif;
   font-size: rem(16);
   line-height: 1.5;
@@ -48,7 +50,8 @@ body.edition-2024 {
 
 // 页面容器：纵向 flex + 撑满视口高度，配合 footer 的 margin-top:auto，
 // 保证内容不足一屏时 footer 仍落在页面底部（而非悬浮在内容下方、底部留白）
-.page {
+// 限定在第四届作用域内，避免占用全局类名影响其他届的页面设计
+:where(.edition-2024) .page {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
