@@ -5,7 +5,7 @@
         <div class="logo-icon">
           <img class="logo-image" src="/img/logo.png" alt="logo" @click="openBilibili" />
         </div>
-        <h1 class="logo-text">第5届路易斯兄弟音乐奖</h1>
+        <h1 class="logo-text">{{ currentEdition?.title ?? '路易斯兄弟音乐奖' }}</h1>
 
         <button class="nav-toggle" :class="{ open: isOpen }" aria-label="菜单" @click="toggleMenu">
           <span class="bar"></span>
@@ -18,10 +18,13 @@
         <div class="dropdown" :class="{ show: dropdownOpen }">
           <button class="nav-btn" @click="toggleDropdown">历届回顾</button>
           <div class="dropdown-content">
-            <router-link to="/2024" @click="closeMenu">第四届</router-link>
-            <router-link to="/2023" @click="closeMenu">第三届</router-link>
-            <router-link to="/2022" @click="closeMenu">第二届</router-link>
-            <router-link to="/2021" @click="closeMenu">第一届</router-link>
+            <router-link
+              v-for="edition in pastEditions"
+              :key="edition.year"
+              :to="edition.homePath"
+              @click="closeMenu"
+              >{{ edition.navLabel }}</router-link
+            >
           </div>
         </div>
 
@@ -47,10 +50,21 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
+import { useRoute } from 'vue-router'
+import { EDITIONS, getEditionByYear } from '@/editions/registry'
+
+const route = useRoute()
 
 const isOpen = ref(false)
 const dropdownOpen = ref(false)
+
+// 当前届：由路径年份从届次注册表解析
+const currentEdition = computed(() => getEditionByYear(route.path.match(/^\/(\d{4})/)?.[1]))
+// 历届回顾下拉：除当前届外的所有届次（新到旧），新增届时无需改动
+const pastEditions = computed(() =>
+  EDITIONS.filter((edition) => edition.year !== currentEdition.value?.year),
+)
 
 function openBilibili() {
   window.open('https://space.bilibili.com/501779432')

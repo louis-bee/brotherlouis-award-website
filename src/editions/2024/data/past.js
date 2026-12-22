@@ -2,6 +2,8 @@
 // variant: 对应 PastGallery 的排版（first / second / third）
 // 图片内的 variant：first（首图，额外顶部留白）/ mtz（紧凑排布）/ last（末尾小图标，尺寸更小）
 
+import { EDITIONS } from '@/editions/registry'
+
 export const PAST_PAGES = {
   '2021': {
     key: '2021',
@@ -48,11 +50,9 @@ export const PAST_PAGES = {
   }
 }
 
-// 各页右上角年份切换入口（2021-2025）
-export const HISTORY_YEARS = [
-  { key: '2025', label: '2025', path: '/2025/album' },
-  { key: '2024', label: '2024', path: '/2024' },
-  { key: '2023', label: '2023', path: '/2023' },
-  { key: '2022', label: '2022', path: '/2022' },
-  { key: '2021', label: '2021', path: '/2021' }
-]
+// 各页右上角年份切换入口，由届次注册表派生（新到旧），新增届时无需改动
+export const HISTORY_YEARS = EDITIONS.map((edition) => ({
+  key: edition.year,
+  label: edition.year,
+  path: edition.homePath
+}))

@@ -5,16 +5,19 @@
 <script setup lang="ts">
 import { watch } from 'vue'
 import { useRoute } from 'vue-router'
+import { EDITION_BODY_CLASSES, getEditionByYear } from '@/editions/registry'
 
 const route = useRoute()
 
-// 进入第四届路由（含 2021-2023 历届页面）时给 body 加 .edition-2024，
-// 用于隔离第四届的全局基础样式（与第五届不同，避免互相污染）
+// 进入某届路由时给 body 挂载该届的样式隔离 class（如 .edition-2024），
+// 各届的全局基础样式借此互不影响；届次与 class 的对应关系由注册表维护
 watch(
   () => route.path,
   (path) => {
-    const isEdition2024 = /^\/(2024|2021|2022|2023)(\/|$)/.test(path)
-    document.body.classList.toggle('edition-2024', isEdition2024)
+    const year = path.match(/^\/(\d{4})/)?.[1]
+    const bodyClass = getEditionByYear(year)?.bodyClass
+    document.body.classList.remove(...EDITION_BODY_CLASSES)
+    if (bodyClass) document.body.classList.add(bodyClass)
   },
   { immediate: true },
 )

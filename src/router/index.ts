@@ -1,15 +1,13 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
-import { edition2024Routes } from './2024'
-import { edition2025Routes } from './2025'
+import { LATEST_EDITION, editionRoutes } from '@/editions/registry'
 import { PAST_PAGES } from '@/editions/2024/data/past'
 
 const router = createRouter({
   history: createWebHashHistory(),
   routes: [
-    { path: '/', redirect: '/2025/album' },
-    ...edition2025Routes,
-    ...edition2024Routes,
-    { path: '/:pathMatch(.*)*', redirect: '/2025/album' },
+    { path: '/', redirect: LATEST_EDITION.homePath },
+    ...editionRoutes,
+    { path: '/:pathMatch(.*)*', redirect: LATEST_EDITION.homePath },
   ],
 })
 
