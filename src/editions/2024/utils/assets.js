@@ -1,5 +1,5 @@
 // 静态资源映射：Vite 不支持 require('@/assets/...')，改用构建期 glob 收集
-// key 为相对 src/assets 的路径（含中文名与空格），value 为打包后的 URL
+// key 为相对 src/editions/2024/assets 的路径（含中文名与空格），value 为打包后的 URL
 const modules = import.meta.glob('../assets/**/*.{webp,jpg,jpeg,png}', {
   eager: true,
   query: '?url',
@@ -20,7 +20,7 @@ const assetMap = Object.entries(modules).reduce((map, [key, url]) => {
 }, {})
 
 /**
- * 按相对 src/assets 的路径获取资源 URL
+ * 按相对 src/editions/2024/assets 的路径获取资源 URL
  * @param {string} relativePath 例如 'album/Imaginal Disk.webp'
  * @returns {string} 资源 URL，未命中时返回占位图
  */
