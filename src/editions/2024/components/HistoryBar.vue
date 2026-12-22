@@ -23,7 +23,7 @@ function openNewTab(path) {
     <a
       v-for="year in HISTORY_YEARS"
       :key="year.key"
-      class="my-14 mx-3 text-14"
+      class="my-14 mx-5 text-14"
       :class="
         year.key === currentYear ? 'is-current cursor-default' : 'cursor-pointer hover:text-white'
       "
