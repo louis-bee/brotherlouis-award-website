@@ -19,9 +19,9 @@
           <button class="nav-btn" @click="toggleDropdown">历届回顾</button>
           <div class="dropdown-content">
             <router-link to="/2024" @click="closeMenu">第四届</router-link>
-            <router-link to="/2024/3rd" @click="closeMenu">第三届</router-link>
-            <router-link to="/2024/2nd" @click="closeMenu">第二届</router-link>
-            <router-link to="/2024/1st" @click="closeMenu">第一届</router-link>
+            <router-link to="/2023" @click="closeMenu">第三届</router-link>
+            <router-link to="/2022" @click="closeMenu">第二届</router-link>
+            <router-link to="/2021" @click="closeMenu">第一届</router-link>
           </div>
         </div>
 

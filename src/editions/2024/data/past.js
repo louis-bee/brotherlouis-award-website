@@ -3,8 +3,8 @@
 // 图片内的 variant：first（首图，额外顶部留白）/ mtz（紧凑排布）/ last（末尾小图标，尺寸更小）
 
 export const PAST_PAGES = {
-  '1st': {
-    key: '1st',
+  '2021': {
+    key: '2021',
     title: '第一届路易斯兄弟音乐奖',
     variant: 'first',
     images: [
@@ -18,8 +18,8 @@ export const PAST_PAGES = {
       { src: 'first/第一届图标.webp', variant: 'last' }
     ]
   },
-  '2nd': {
-    key: '2nd',
+  '2022': {
+    key: '2022',
     title: '第二届路易斯兄弟音乐奖',
     variant: 'second',
     images: [
@@ -32,8 +32,8 @@ export const PAST_PAGES = {
       { src: 'second/第二届图标.jpg', variant: 'last' }
     ]
   },
-  '3rd': {
-    key: '3rd',
+  '2023': {
+    key: '2023',
     title: '第三届路易斯兄弟音乐奖',
     variant: 'third',
     images: [
@@ -50,7 +50,7 @@ export const PAST_PAGES = {
 
 // 首页/各页右上角「历届」入口
 export const PAST_YEARS = [
-  { key: '3rd', label: '2023年' },
-  { key: '2nd', label: '2022年' },
-  { key: '1st', label: '2021年' }
+  { key: '2023', label: '2023年' },
+  { key: '2022', label: '2022年' },
+  { key: '2021', label: '2021年' }
 ]

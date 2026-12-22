@@ -14,8 +14,8 @@ const router = createRouter({
 })
 
 router.afterEach((to) => {
-  const pastTitle = to.params.edition
-    ? PAST_PAGES[to.params.edition as keyof typeof PAST_PAGES]?.title
+  const pastTitle = to.params.year
+    ? PAST_PAGES[to.params.year as keyof typeof PAST_PAGES]?.title
     : null
   document.title = pastTitle || (to.meta.title as string) || '路易斯兄弟音乐奖'
 })

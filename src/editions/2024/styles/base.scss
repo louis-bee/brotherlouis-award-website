@@ -8,7 +8,7 @@ html {
   font-size: clamp($root-font-min, $root-font-fluid, $root-font-max);
 }
 
-// 以下基础样式限定在第四届路由（App.vue 会在进入 /2024/* 时给 body 加 .edition-2024），
+// 以下基础样式限定在第四届路由及 2021-2023 历届页面（App.vue 会在进入对应路由时给 body 加 .edition-2024），
 // 避免污染第五届的全局 body / img / a 默认值
 body.edition-2024 {
   font-family: 'Microsoft Yahei', 'Hiragino Sans GB', 'Heiti SC', 'WenQuanYi Micro Hei', sans-serif;

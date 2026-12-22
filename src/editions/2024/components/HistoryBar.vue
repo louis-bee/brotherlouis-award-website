@@ -16,7 +16,7 @@ function openNewTab (path) {
       v-for="year in PAST_YEARS"
       :key="year.key"
       class="my-14 mx-3 cursor-pointer text-14 hover:text-white"
-      @click="openNewTab(`/2024/${year.key}`)"
+      @click="openNewTab(`/${year.key}`)"
     >{{ year.label }}</a>
   </aside>
 </template>

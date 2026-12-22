@@ -6,10 +6,10 @@ import AppFooter from '@/editions/2024/components/AppFooter.vue'
 import PastGallery from '@/editions/2024/components/PastGallery.vue'
 import { PAST_PAGES } from '@/editions/2024/data/past'
 
-// 路由以 /2024/:edition(1st|2nd|3rd) 匹配，key 必定存在
+// 路由以 /:year(2021|2022|2023) 匹配，key 必定存在
 const route = useRoute()
 
-const past = computed(() => PAST_PAGES[route.params.edition])
+const past = computed(() => PAST_PAGES[route.params.year])
 </script>
 
 <template>

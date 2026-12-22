@@ -17,8 +17,8 @@ export const edition2024Routes: RouteRecordRaw[] = [
     meta: { title: '年度歌单 - 第四届路易斯兄弟音乐奖' },
   },
   {
-    // 历届三届共用同一个页面，只有 1st / 2nd / 3rd 命中，其余路径走兜底
-    path: '/2024/:edition(1st|2nd|3rd)',
+    // 历届三届共用同一个页面，按年份匹配 2021 / 2022 / 2023
+    path: '/:year(2021|2022|2023)',
     component: () => import('../editions/2024/views/Past/index.vue'),
   },
 ]
