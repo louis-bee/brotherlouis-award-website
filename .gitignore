@@ -3,3 +3,6 @@ dist
 dist-ssr
 *.local
 .DS_Store
+
+# 证书（含私钥，绝不能提交到仓库）
+deploy/cert/
