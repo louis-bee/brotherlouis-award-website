@@ -16,7 +16,7 @@ watch(
   () => route.query.type,
   (value) => {
     type.value = Number(value) || 1
-  }
+  },
 )
 
 const list = computed(() => getAlbumsByType(type.value))
@@ -36,7 +36,7 @@ const list = computed(() => getAlbumsByType(type.value))
             :to="{ path: '/2024/album', query: { type, id: item.id } }"
           >
             <div class="pic flex justify-center h-290 w-full">
-              <img class="mt-33 h-250 w-250 rounded-1" :src="asset(item.image)" :alt="item.name">
+              <img class="mt-33 h-250 w-250 rounded-1" :src="asset(item.image)" :alt="item.name" />
             </div>
             <div class="txt px-25 text-center">
               <h4 class="album-name mt-0 mb-2 truncate text-18">{{ item.name }}</h4>
@@ -47,7 +47,7 @@ const list = computed(() => getAlbumsByType(type.value))
       </ul>
     </div>
 
-    <AppFooter show-icp />
+    <AppFooter />
   </div>
 </template>
 

@@ -12,9 +12,8 @@ const currentYear = computed(() => {
   return route.path.match(/^\/(\d{4})/)?.[1] ?? ''
 })
 
-function openNewTab(path) {
-  const { href } = router.resolve({ path })
-  window.open(href, 'history')
+function goTo(path) {
+  router.push(path)
 }
 </script>
 
@@ -27,7 +26,7 @@ function openNewTab(path) {
       :class="
         year.key === currentYear ? 'is-current cursor-default' : 'cursor-pointer hover:text-white'
       "
-      @click="year.key !== currentYear && openNewTab(year.path)"
+      @click="year.key !== currentYear && goTo(year.path)"
       >{{ year.label }}</a
     >
   </aside>
@@ -43,8 +42,8 @@ function openNewTab(path) {
 
 @include mobile {
   .history-bar {
-    right: 18px;
-    top: 33px;
+    right: 10px;
+    top: 38px;
   }
 
   .history-bar a {

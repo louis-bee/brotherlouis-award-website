@@ -21,19 +21,21 @@ const padIndex = (id) => String(id).padStart(2, '0')
       </div>
       <ul class="playlist__list">
         <li v-for="item in PLAYLISTS" :key="item.id" class="playlist__item flex odd:bg-page">
-          <img class="h-100 w-100" v-lazy="asset(item.image)" :alt="item.name">
+          <img class="h-100 w-100" v-lazy="asset(item.image)" :alt="item.name" />
           <div class="playlist__desc flex-1 mt-5 pl-45 truncate">
             <a class="block pt-13 mb-15 text-20 font-500">{{ item.name }}</a>
             <p class="text-14">{{ item.artist }}</p>
           </div>
           <div class="playlist__date self-center w-250 text-13">{{ item.date }}</div>
-          <span class="playlist__index self-center pr-15 w-35 font-300 text-black">{{ padIndex(item.id) }}</span>
+          <span class="playlist__index self-center pr-15 w-35 font-300 text-black">{{
+            padIndex(item.id)
+          }}</span>
         </li>
       </ul>
       <div class="playlist__bottom h-60 border-t border-black" />
     </div>
 
-    <AppFooter show-icp />
+    <AppFooter />
   </div>
 </template>
 

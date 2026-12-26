@@ -22,20 +22,24 @@ const album = computed(() => getAlbumById(route.query.id))
 
     <div v-if="album" class="detail wrapper flex mt-205 mb-50">
       <div class="left flex justify-center items-center ml-100 h-480 w-480">
-        <img class="h-450 w-450 rounded-1" :src="asset(album.image)" :alt="album.name">
+        <img class="h-450 w-450 rounded-1" :src="asset(album.image)" :alt="album.name" />
       </div>
       <div class="right ml-100">
         <h1 class="mt-10 w-450 text-32">{{ album.name }}</h1>
         <div class="artist mt-15 text-20">{{ album.artist }}</div>
         <div class="date mt-12 text-16">{{ album.date }}</div>
-        <p class="description mt-30 w-432 leading-24 whitespace-pre-line">{{ album.description }}</p>
+        <p class="description mt-30 w-432 leading-24 whitespace-pre-line">
+          {{ album.description }}
+        </p>
       </div>
     </div>
     <div v-else class="detail wrapper flex justify-center mt-205 mb-50 text-16">
-      <p>没有找到该专辑，<RouterLink :to="{ path: '/2024', query: { type } }">返回列表</RouterLink></p>
+      <p>
+        没有找到该专辑，<RouterLink :to="{ path: '/2024', query: { type } }">返回列表</RouterLink>
+      </p>
     </div>
 
-    <AppFooter show-icp />
+    <AppFooter />
   </div>
 </template>
 

@@ -13,12 +13,7 @@ const props = defineProps({
 const router = useRouter()
 
 function onLogoClick () {
-  if (props.old) {
-    window.close()
-    return
-  }
-
-  router.push('/2024')
+  router.back()
 }
 </script>
 

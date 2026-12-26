@@ -9,11 +9,11 @@ const router = useRouter()
 const isPlaylist = computed(() => route.path === '/2024/playlist')
 const currentType = computed(() => Number(route.query.type) || 1)
 
-function goAlbum (type) {
+function goAlbum(type) {
   router.push({ path: '/2024', query: { type } })
 }
 
-function goPlaylist () {
+function goPlaylist() {
   router.push('/2024/playlist')
 }
 </script>

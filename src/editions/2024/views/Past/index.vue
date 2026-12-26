@@ -18,6 +18,6 @@ const past = computed(() => PAST_PAGES[route.params.year])
     <AppHeader old />
     <HistoryBar />
     <PastGallery :images="past.images" :variant="past.variant" />
-    <AppFooter show-icp />
+    <AppFooter />
   </div>
 </template>
